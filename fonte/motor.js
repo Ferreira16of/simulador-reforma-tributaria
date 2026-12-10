@@ -5,8 +5,8 @@ const CORE=['RB','OPEX','SGA','DA','NONOP'];
 const YEARS=[2026,2027,2028,2029,2030,2031,2032,2033];
 function defaultParams(){const P={cbs:{},ibsRef:{},ibsFase:{},issFase:{},redutor:{},redutorLoc:{},empresas:{},audit:{mercosulIss2026:false,mobiCredLegado:false,mobiDaCredito:false}};
  YEARS.forEach(y=>{P.cbs[y]=CBS0;P.ibsRef[y]=IBS0;P.ibsFase[y]=IBS_PH0[y];P.issFase[y]=ISS_PH0[y];P.redutor[y]=0;P.redutorLoc[y]=0;});return P;}
-// Padrão da simulação: CBS 11,3468% + IBS ref. (28% − CBS), redutor 44,2% s/ contraprestação, redução 70% s/ locação, crédito = % Regime Normal por empresa
-const SIM={cbs:0.113468,total:0.28,redutor:0.442,redutorLoc:0.70};
+// Padrão da simulação: CBS 10,5% + IBS ref. (28% − CBS), redutor 39,6% s/ contraprestação, redução 70% s/ locação, crédito = % Regime Normal por empresa
+const SIM={cbs:0.105,total:0.28,redutor:0.396,redutorLoc:0.70};
 function simDefaults(B){const p=defaultParams();YEARS.forEach(y=>{p.cbs[y]=SIM.cbs;p.ibsRef[y]=SIM.total-SIM.cbs;p.redutor[y]=SIM.redutor;p.redutorLoc[y]=SIM.redutorLoc});
  if(B&&B.empresas)for(const k in B.empresas){const c=B.empresas[k].creditoRN;if(c!==undefined&&c!==null)p.empresas[k]={credito:c}}return p}
 function dre(v,ir,irv){const o=Object.assign({},v);o.RL=o.RB+o.DED;o.LB=o.RL+o.OPEX+(o.CRED||0);o.EBITDA=o.LB+o.SGA;o.EBIT=o.EBITDA+o.DA;o.EBT=o.EBIT+o.FIN+o.NONOP;o.IR=(irv!==null&&irv!==undefined)?irv:-o.EBT*ir;o.LL=o.EBT+o.IR;return o;}

@@ -3,11 +3,11 @@
 """
 Aplica a planilha "Base_Redução" ao bases.json do simulador.
 Regra (linhas da DRE de cada DF, base tributada = base do CBS da própria DF):
-  - Redução de 44,2% (contraprestação): contraprestações, receita financeira IFRS 09 / remuneração do ativo financeiro (quando tributada),
+  - Redução de 39,6% (contraprestação): contraprestações, receita financeira IFRS 09 / remuneração do ativo financeiro (quando tributada),
     Receita de Operação - Contábil (Escolas Norte/Sul) e a Receita Bruta inteira da MCP01.
   - Redução de 70% (locação): receita acessória, locação, ABL, publicidade e naming rights.
   - Demais linhas (tarifárias, Mercosul, Welfare, Rota, construção etc.): sem redução.
-Grava em empresas[k].years[ano].comp.RB: cpValor/shareCP (44,2%) e locValor/shareLoc (70%), onde share = valor / base tributada.
+Grava em empresas[k].years[ano].comp.RB: cpValor/shareCP (39,6%) e locValor/shareLoc (70%), onde share = valor / base tributada.
 Uso: python3 atualizar_reducao_bases.py <pasta_das_planilhas> <bases.json>
 """
 import sys,os,re,json,openpyxl
@@ -19,7 +19,7 @@ LOC={'graos':['Receita Acessória'],
      'norte':['Receita Acessória'],'sul':['Receita Acessória'],'lote6':['Receita Acessória']}
 FILES={'graos':('5700 - Grãos.xlsx',1,None),'mobi':('5800 - CS Mobi.xlsx',1,None),'leste':('5900 - Bloco Leste.xlsx',1000,None),'mercosul':('5910 - Mercosul.xlsx',1000,None),
  'norte':('5920 - Escolas Norte.xlsx',1,'DRE Contábil'),'sul':('5930 - Escolas Sul.xlsx',1,'DRE Contábil'),'mcp01':('5940 - MCP01.xlsx',1,None),'welfare':('9904 - Welfare.xlsx',1000,None),'rota':('9905 - Rota da Integração.xlsx',1000/1000,None),'lote6':('9906 - Lote 6.xlsx',1,None)}
-ALL_TAXED_OK={'norte','sul','mcp01'}   # toda a base tributada recebe a redução de 44,2%
+ALL_TAXED_OK={'norte','sul','mcp01'}   # toda a base tributada recebe a redução de 39,6%
 def norm(s): return re.sub(r'\s+',' ',str(s)).strip()
 def linhas(pasta,k):
     f,div,start=FILES[k]; ws=openpyxl.load_workbook(os.path.join(pasta,f),data_only=True).worksheets[0]

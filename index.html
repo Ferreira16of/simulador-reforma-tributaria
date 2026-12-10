@@ -38,7 +38,7 @@ body.dopen .app{margin-right:min(860px,96vw)}
 <footer class="dock"><button class="ghost" id="prev">← Anterior</button><span id="pos"></span><button id="next">Próximo →</button><span class="sp"></span><button class="ghost" id="idx">Índice</button><button class="ghost" id="full">Tela cheia</button><button class="ghost" id="pdf">Imprimir / PDF</button><button class="cta" id="sim">Simular</button></footer>
 </div><div id="pr"></div><div id="pr"></div>
 <aside id="drawer"><div style="display:flex;align-items:center;gap:12px"><h2 style="flex:1">Simular <b>cenários</b></h2><button class="ghost" id="dclose">Fechar ✕</button></div>
-<p style="color:#5B6573;font-size:13px">Altere as alíquotas por ano; todos os slides recalculam. Padrão: CBS + IBS = 28,0% (CBS 11,3468% e IBS 16,6532%), redutor de 44,2% sobre a contraprestação, redução de 70% sobre a receita de locação (CS Mobi e Bloco Leste) e crédito pelo % de fornecedores no Regime Normal de cada empresa (planilha Regime Tributário), em todos os anos. Ao mudar a CBS, o IBS ajusta para manter a soma. Use ponto ou vírgula.</p>
+<p style="color:#5B6573;font-size:13px">Altere as alíquotas por ano; todos os slides recalculam. Padrão: CBS + IBS = 28,0% (CBS 10,5% e IBS 17,5%), redutor de 39,6% sobre a contraprestação, redução de 70% sobre a receita de locação (CS Mobi e Bloco Leste) e crédito pelo % de fornecedores no Regime Normal de cada empresa (planilha Regime Tributário), em todos os anos. Ao mudar a CBS, o IBS ajusta para manter a soma. Use ponto ou vírgula.</p>
 <h4>Efeito no consolidado (atualiza ao vivo)</h4><div id="live"></div><h4>Empresas incluídas</h4><label class="t"><input type="checkbox" id="l6"> Incluir Lote 6 (consolidado, tabelas e slide 21)</label><h4>Parâmetros por ano</h4><div id="par"></div><h4>Por empresa (opcional)</h4><div id="emp"></div><h4>Ajustes de auditoria</h4><div id="aud"></div>
 <div class="row"><button id="rst">Restaurar padrão</button><button class="ghost" id="rst0">Valores originais (CBS 9,25% / IBS 18,75% / sem redutores / crédito das DFs)</button><button class="ghost" id="exp">Exportar cenário</button><button class="ghost" id="imp">Importar</button><input type="file" id="file" accept=".json" hidden></div></aside>
 <script>
@@ -117,8 +117,8 @@ const CORE=['RB','OPEX','SGA','DA','NONOP'];
 const YEARS=[2026,2027,2028,2029,2030,2031,2032,2033];
 function defaultParams(){const P={cbs:{},ibsRef:{},ibsFase:{},issFase:{},redutor:{},redutorLoc:{},empresas:{},audit:{mercosulIss2026:false,mobiCredLegado:false,mobiDaCredito:false}};
  YEARS.forEach(y=>{P.cbs[y]=CBS0;P.ibsRef[y]=IBS0;P.ibsFase[y]=IBS_PH0[y];P.issFase[y]=ISS_PH0[y];P.redutor[y]=0;P.redutorLoc[y]=0;});return P;}
-// Padrão da simulação: CBS 11,3468% + IBS ref. (28% − CBS), redutor 44,2% s/ contraprestação, redução 70% s/ locação, crédito = % Regime Normal por empresa
-const SIM={cbs:0.113468,total:0.28,redutor:0.442,redutorLoc:0.70};
+// Padrão da simulação: CBS 10,5% + IBS ref. (28% − CBS), redutor 39,6% s/ contraprestação, redução 70% s/ locação, crédito = % Regime Normal por empresa
+const SIM={cbs:0.105,total:0.28,redutor:0.396,redutorLoc:0.70};
 function simDefaults(B){const p=defaultParams();YEARS.forEach(y=>{p.cbs[y]=SIM.cbs;p.ibsRef[y]=SIM.total-SIM.cbs;p.redutor[y]=SIM.redutor;p.redutorLoc[y]=SIM.redutorLoc});
  if(B&&B.empresas)for(const k in B.empresas){const c=B.empresas[k].creditoRN;if(c!==undefined&&c!==null)p.empresas[k]={credito:c}}return p}
 function dre(v,ir,irv){const o=Object.assign({},v);o.RL=o.RB+o.DED;o.LB=o.RL+o.OPEX+(o.CRED||0);o.EBITDA=o.LB+o.SGA;o.EBIT=o.EBITDA+o.DA;o.EBT=o.EBIT+o.FIN+o.NONOP;o.IR=(irv!==null&&irv!==undefined)?irv:-o.EBT*ir;o.LL=o.EBT+o.IR;return o;}
@@ -480,7 +480,7 @@ function dynRedutor(){
    +`<div class="sh hast" style="left:36px;top:107px;width:900px;height:18px"><div class="tx">${mk('QUAIS RECEITAS RECEBEM A REDUÇÃO, EMPRESA A EMPRESA',12,1,'#17365D')}</div></div>`;
   cv.insertAdjacentHTML('beforeend',ttl+h);
   const t=$('tredut'),top=t.offsetTop+t.offsetHeight+8;
-  const bl=['A CBS e o IBS da Receita Bruta caem na proporção de cada linha: alíquota efetiva = alíquota × (1 − redutor × % contraprestação − redução × % locação). Linhas reduzidas conforme a planilha Base_Redução: 44,2% nas contraprestações e receitas financeiras (e em toda a Receita Bruta da MCP01); 70% na receita acessória, locação, ABL, publicidade e naming rights.',
+  const bl=['A CBS e o IBS da Receita Bruta caem na proporção de cada linha: alíquota efetiva = alíquota × (1 − redutor × % contraprestação − redução × % locação). Linhas reduzidas conforme a planilha Base_Redução: 39,6% nas contraprestações e receitas financeiras (e em toda a Receita Bruta da MCP01); 70% na receita acessória, locação, ABL, publicidade e naming rights.',
    'Receita tarifária, construção e as demais linhas fora da tabela não são reduzidas. Créditos, ISS e IR/CSLL não mudam (o crédito segue o % de fornecedores no Regime Normal).'];
   cv.insertAdjacentHTML('beforeend',`<div class="sh hast" style="left:36px;top:${top}px;width:1204px;height:70px"><div class="tx">${bl.map(x=>mk('• '+x,11,0,'#293746','left','margin-top:2px')).join('')}</div></div>`);
 }

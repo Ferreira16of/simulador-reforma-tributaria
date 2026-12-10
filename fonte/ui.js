@@ -38,7 +38,7 @@ function dynRedutor(){
    +`<div class="sh hast" style="left:36px;top:107px;width:900px;height:18px"><div class="tx">${mk('QUAIS RECEITAS RECEBEM A REDUÇÃO, EMPRESA A EMPRESA',12,1,'#17365D')}</div></div>`;
   cv.insertAdjacentHTML('beforeend',ttl+h);
   const t=$('tredut'),top=t.offsetTop+t.offsetHeight+8;
-  const bl=['A CBS e o IBS da Receita Bruta caem na proporção de cada linha: alíquota efetiva = alíquota × (1 − redutor × % contraprestação − redução × % locação). Linhas reduzidas conforme a planilha Base_Redução: 44,2% nas contraprestações e receitas financeiras (e em toda a Receita Bruta da MCP01); 70% na receita acessória, locação, ABL, publicidade e naming rights.',
+  const bl=['A CBS e o IBS da Receita Bruta caem na proporção de cada linha: alíquota efetiva = alíquota × (1 − redutor × % contraprestação − redução × % locação). Linhas reduzidas conforme a planilha Base_Redução: 39,6% nas contraprestações e receitas financeiras (e em toda a Receita Bruta da MCP01); 70% na receita acessória, locação, ABL, publicidade e naming rights.',
    'Receita tarifária, construção e as demais linhas fora da tabela não são reduzidas. Créditos, ISS e IR/CSLL não mudam (o crédito segue o % de fornecedores no Regime Normal).'];
   cv.insertAdjacentHTML('beforeend',`<div class="sh hast" style="left:36px;top:${top}px;width:1204px;height:70px"><div class="tx">${bl.map(x=>mk('• '+x,11,0,'#293746','left','margin-top:2px')).join('')}</div></div>`);
 }

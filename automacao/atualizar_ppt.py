@@ -192,7 +192,7 @@ def arrow(a,t_):
     v=(t_-a)/abs(a); return ('▲ ' if v>0 else '▼ ')+f"{round(abs(v)*100)}%"
 def rate(v):
     return (f"{v*100:.4f}".rstrip('0').rstrip('.')).replace('.',',')+'%'
-cbsrate=lambda y: rate(json.load(open(scen))['params']['cbs'][str(y)]) if scen else '11,3468%'
+cbsrate=lambda y: rate(json.load(open(scen))['params']['cbs'][str(y)]) if scen else '10,5%'
 for si,y in ((17,2026),(18,2027)):
     t=tbl(si,'Table 511'); rows=[]
     for i,k in enumerate(KS):
@@ -280,8 +280,21 @@ for _s in prs.slides:
         if _x.has_text_frame:
             for _pa in _x.text_frame.paragraphs:
                 for _r in _pa.runs:
-                    if 'CBS 9,25%' in _r.text or 'CBS de 9,25%' in _r.text:
-                        _r.text=_r.text.replace('CBS 9,25%','CBS '+_cb).replace('CBS de 9,25%','CBS de '+_cb)
+                    if 'CBS 9,25%' in _r.text or 'CBS de 9,25%' in _r.text or '11,3468%' in _r.text:
+                        _r.text=_r.text.replace('CBS 9,25%','CBS '+_cb).replace('CBS de 9,25%','CBS de '+_cb).replace('11,3468%',_cb)
+
+# slide 3: alíquotas de IBS do modelo = IBS ref. do cenário × fase (2029–31)
+if scen:
+    _pp=json.load(open(scen))['params']; _f=lambda y: ('%.2f'%(_pp['ibsRef'][str(y)]*_pp['ibsFase'][str(y)]*100)).replace('.',',')+'%'
+    _ibs='IBS '+' / '.join(_f(y) for y in (2029,2030,2031))
+    import re as _re
+    for _s in prs.slides:
+        for _x in _s.shapes:
+            if _x.has_text_frame:
+                for _pa in _x.text_frame.paragraphs:
+                    for _r in _pa.runs:
+                        if 'Modelo 2029–31: IBS' in _r.text:
+                            _r.text=_re.sub(r'IBS \d+,\d+% / \d+,\d+% / \d+,\d+%',_ibs,_r.text)
 
 _FX=[('Fonte: planilha Aliquotas_Fluxo (aba Fluxo) e DF - Mensal das empresas, 2027 (Grãos e MCP01 atualizadas em 25/10).','Fonte: DF - Mensal 2027 de cada empresa (planilhas de origem), recalculada com as premissas da simulação.'),
  ('Créditos de CAPEX conforme a planilha (zerados no fluxo mensal de Grãos do Piauí, MCP01 e Rota da Integração).','Créditos de CAPEX conforme a DF - Mensal de cada empresa (planilhas de origem); desconsiderados para Grãos do Piauí, Rodovias Mercosul, MCP01 e Rota da Integração.'),

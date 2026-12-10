@@ -1,7 +1,7 @@
 exec(open('mk_base.py').read())
 import json
-M=json.load(open('mot27.json')); RED_CP,RED_LOC=0.442,0.70
-# portadores de tributo: linha -> (classe)  (cp=44,2% | loc=70% | none)
+M=json.load(open('mot27.json')); RED_CP,RED_LOC=0.396,0.70
+# portadores de tributo: linha -> (classe)  (cp=39,6% | loc=70% | none)
 CAR={'graos':{'Transcerrados - CP Proteção':'cp','Transcerrados - CP Fixa':'cp','Aditivo - CP Fixa':'cp','Transcerrados':'none','Aditivo':'none','Receita Acessória':'loc'},
  'mobi':{'Contraprestação Pecuniária':'cp','Rec. Acessórias - Locação':'loc','Rec. Acessórias - Publicidade - Outdoor':'loc','Rec. Acessórias - Publicidade - Mercado':'loc','Naming Rights':'loc'},
  'leste':{'Contraprestação OPEX':'cp','Receita Financeira IFRS 09':'cp','Locação Espaço p/ Construção ABL AE Carvalho':'loc','Locação Espaço p/ Construção Shopping Sacomã':'loc','Locação Espaço p/ Construção ABL Sapopemba':'loc','Locação Espaço p/ Construção Shopping Cidade Tiradentes':'loc','ABL Interna - Todos Terminais':'loc','Publicidade - Todos Terminais':'loc','Naming Rights':'loc'},
@@ -91,7 +91,7 @@ def fill(ws,kind,last):
 ws1=wb.active; ws1.title='Receita 2027'
 ws2=wb.create_sheet('Pós-Reforma 2027'); ws3=wb.create_sheet('Delta 2027')
 l1=sheet(ws1,'Receita Bruta → Receita Líquida | DRE 2027 por empresa (modelo atual, como está em cada DF)','R$ mil | Coluna "2027" da DF - Anual de cada empresa (Bloco Leste, Mercosul e Welfare convertidos de R$ para R$ mil). À direita: totais pós-reforma e delta (abas Pós-Reforma 2027 e Delta 2027).','atual')
-l2=sheet(ws2,'DRE 2027 PÓS-REFORMA por empresa (cenário padrão da simulação)','R$ mil | CBS 11,3468% + IBS (sem fase em 2027), redução de 44,2% nas contraprestações/receitas financeiras e 70% na receita acessória/locação (planilha Base_Redução). ISS e IIBB mantidos; PIS/COFINS e crédito PIS/COFINS zerados.','pos')
+l2=sheet(ws2,'DRE 2027 PÓS-REFORMA por empresa (cenário padrão da simulação)','R$ mil | CBS 10,5% + IBS (sem fase em 2027), redução de 39,6% nas contraprestações/receitas financeiras e 70% na receita acessória/locação (planilha Base_Redução). ISS e IIBB mantidos; PIS/COFINS e crédito PIS/COFINS zerados.','pos')
 l3=sheet(ws3,'DELTA 2027 | Pós-Reforma − Atual por empresa','R$ mil | Pós-Reforma 2027 menos modelo atual (negativo = redução da receita).','delta')
 r1=fill(ws1,'atual',l1); r2=fill(ws2,'pos',l2); r3=fill(ws3,'delta',l3)
 notes=['Fonte: DF - Anual de cada empresa (5700, 5800, 5900, 5910, 5920, 5930, 5940, 9904, 9905) e Lote6.xlsx, coluna 2027. Valores como estão nas planilhas.',
@@ -99,7 +99,7 @@ notes=['Fonte: DF - Anual de cada empresa (5700, 5800, 5900, 5910, 5920, 5930, 5
  'Lote 6: Lote6.xlsx (2027 com início de operação), mesma base do simulador; a planilha 9906 - Lote 6 traz 2027 de ano cheio (RB 268.624) e não foi usada. Só há Receita Bruta total; o efeito da reforma aparece apenas nos totais.',
  'Receita Líquida segue a DF de cada empresa: em Bloco Leste, Escolas Norte e Escolas Sul inclui a Receita de Construção; nas demais não. O total mistura as duas bases.',
  'CS Mobi: a Receita Bruta da DF (40.091) inclui 3.233 de construção do ativo financeiro; o simulador usa 36.859.',
- 'Pós-Reforma: a CBS/IBS de cada linha = tributo total do simulador distribuído pela base tributada da DF, com a redução da planilha Base_Redução (44,2% ou 70% conforme a linha). Linhas fora da base do CBS (construção, remuneração do ativo financeiro, Argentina) não mudam. Receita de Construção não é alterada pelo simulador.',
+ 'Pós-Reforma: a CBS/IBS de cada linha = tributo total do simulador distribuído pela base tributada da DF, com a redução da planilha Base_Redução (39,6% ou 70% conforme a linha). Linhas fora da base do CBS (construção, remuneração do ativo financeiro, Argentina) não mudam. Receita de Construção não é alterada pelo simulador.',
  'Linhas com recuo detalham a linha-mãe e não devem ser somadas com ela. Em CS Mobi (2027), o CBS incide sobre a Contraprestação Pecuniária (Contratual menos Desconto IFRS 09); Contratual e Desconto não recebem tributo na abertura.']
 for ws,r in ((ws1,r1),(ws2,r2),(ws3,r3)):
     r+=1
@@ -108,4 +108,4 @@ for ws,r in ((ws1,r1),(ws2,r2),(ws3,r3)):
     ws.column_dimensions['A'].width=52
     for c in range(2,40): ws.column_dimensions[L(c)].width=15
     ws.freeze_panes=ws.cell(H+1,2); ws.sheet_view.showGridLines=False
-wb.save('/tmp/w/out/DRE_2027_Receita_por_Empresa_v5.xlsx'); print('ok')
+wb.save('/tmp/w/out/DRE_2027_Receita_por_Empresa_v6.xlsx'); print('ok')

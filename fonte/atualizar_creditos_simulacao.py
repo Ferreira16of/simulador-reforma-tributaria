@@ -168,8 +168,8 @@ def main(src, out, bases, pasta_df=None):
     pr = wb['Premissas']
     pr['B8'] = 'Alíquotas da simulação (CBS, IBS e redutores) — aplicadas às abas das empresas'; pr['B8'].font = B
     pr['B9'] = 'Ano'; pr['B9'].font = B
-    labels = {R_CBS: ('Alíquota CBS da simulação', 0.113468, True), R_IBS: ('Alíquota IBS referência da simulação (28% − CBS)', None, False),
-              R_RED: ('Redutor s/ contraprestação (aplicado à CBS e ao IBS da receita)', 0.442, True),
+    labels = {R_CBS: ('Alíquota CBS da simulação', 0.105, True), R_IBS: ('Alíquota IBS referência da simulação (28% − CBS)', None, False),
+              R_RED: ('Redutor s/ contraprestação (aplicado à CBS e ao IBS da receita)', 0.396, True),
               R_CBS0: ('Alíquota CBS usada nas DFs (base)', 0.0925, True), R_IBS0: ('Alíquota IBS referência usada nas DFs (base)', 0.1875, True),
               R_FC: ('Fator CBS = simulada ÷ base', None, False), R_FI: ('Fator IBS = simulada ÷ base', None, False),
               R_LOC: ('Redução s/ receita de locação (aplicada à CBS e ao IBS da receita de locação)', 0.70, True)}
